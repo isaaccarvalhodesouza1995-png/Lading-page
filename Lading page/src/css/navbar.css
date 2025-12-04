@@ -1,0 +1,78 @@
+header {
+    background-color: var(--color-neutral-1);
+    padding: 12px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .navbar .logo {
+    width: 180px;
+}
+
+header .navbar ul {
+    display: none;
+    list-style: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    position: absolute;
+    top: 70px;
+    background-color: var(--color-neutral-1);
+    left: 0;
+    padding: 1rem;
+}
+
+header .navbar ul.show { /* <-- CORRIGIDO o seletor &.show */
+    display: flex;
+}
+
+header .navbar ul li {
+    text-align: center;
+}
+
+header .navbar ul li a {
+    color: var(--color-neutral-8);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+header .navbar ul li a:hover { /* <-- CORRIGIDO o seletor &:hover */
+    color: var(--color-primary-1);
+    border-bottom: 1px solid var(--color-primary-1);
+}
+
+header .navbar .btn-defaut {
+    display: none;
+}
+
+body {
+    min-height: 100vh;
+}
+
+@media (min-width: 769px) { /* <-- CORRIGIDO @midia para @media */
+    header .navbar .btn-mobile {
+        display: none;
+    }
+
+    header .navbar ul { /* <-- Adicionei .navbar para garantir a especificidade */
+        display: flex;
+        flex-direction: row;
+        position: static;
+        gap: 1rem;
+        width: auto;
+        padding: 0;
+    }
+    
+    header .navbar .btn-defaut {
+        display: block;
+    }
+}
